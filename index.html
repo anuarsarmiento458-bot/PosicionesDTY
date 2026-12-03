@@ -446,7 +446,7 @@ function chip(p){var b=band(p);return '<span class="chip '+b+'">'+(b==="g"?"Meta
 function render(){
   var root=document.getElementById("root"); if(!root) return;
   var D=derive();
-  var head='<div class="top"><div><h1>Análisis de posiciones · Producción DTY</h1><p>Posiciones activas vs inactivas · Objetivo: todas las posiciones activas cada día (288 por máquina)</p></div>'+
+  var head='<div class="top"><div><h1>KRI Dashboard Posiciones DTY</h1><p>Posiciones activas vs inactivas · Objetivo: todas las posiciones activas cada día (288 por máquina)</p></div>'+
     '<div class="last"><small>Última fecha con datos</small><b>'+(D?fdate(D.last):"-")+'</b></div></div>'+
     '<div class="bar"><button class="btn primary" id="up" type="button">Cargar archivos</button>'+
     '<button class="btn" id="exp" type="button"'+(D?"":" disabled")+'>Descargar HTML con estos datos</button>'+
@@ -457,8 +457,7 @@ function render(){
     '<label>Semana<select id="f-sem">'+opt("all","Todas",ui.sem)+D.weeks.map(function(w){var multi=new Set(D.weeks.map(function(x){return x.y;})).size>1;return opt(w.key,"S"+w.w+(multi?" · "+w.y:""),ui.sem);}).join("")+'</select></label>'+
     '<label>Día<select id="f-dia"'+(ui.mes==="all"?" disabled":"")+'>'+opt("all","Todos",ui.dia)+[...new Set(D.days.filter(function(x){return x.mkey===ui.mes;}).map(function(x){return x.dd;}))].map(function(n){return opt(n,n,ui.dia);}).join("")+'</select></label>'+
     '<label>Línea<select id="f-lin">'+opt("all","Todas",ui.lin)+D.lines.map(function(l){return opt(l,"Línea "+l,ui.lin);}).join("")+'</select></label>'+
-    '<label>Día a revisar<select id="f-rev">'+D.days.slice().reverse().slice(0,400).map(function(x){return opt(x.d,ldate(x.d)+" "+x.y,ui.rev);}).join("")+'</select></label>'+
-    '<label>Meta %<input id="f-meta" type="number" min="1" max="100" value="'+ui.meta+'"></label>'+
+        '<label>Meta %<input id="f-meta" type="number" min="1" max="100" value="'+ui.meta+'"></label>'+
     '<label>Mínimo %<input id="f-min" type="number" min="1" max="100" value="'+ui.min+'"></label></div>';
   var per=D.nd?'Periodo analizado: '+fdate(D.sel[0].d)+" al "+fdate(D.sel[D.sel.length-1].d)+" · "+D.nd+" día(s) · "+(ui.lin==="all"?"Toda la planta":"Línea "+ui.lin)+" · Objetivo: "+fmt(D.obj)+" posiciones activas por día":"No hay días para esta selección: cambie los filtros.";
   var p=D.obj?D.actAvg/D.obj:0;
